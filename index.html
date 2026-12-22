@@ -1,12 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luke Kline | Engineering Student</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luke Kline | Aerospace Engineering Student</title>
+<meta name="description" content="Luke Kline is an aerospace engineering student at the University of Colorado Boulder working on hybrid rockets, satellites and aircraft. Seeking an internship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Colors: change these to restyle the whole site */
+  :root {
+    --primer: #bcc56e;     /* zinc chromate, the primer used inside aircraft */
+    --aluminum: #e7eaeb;
+    --panel: #f8f9f9;
+    --seam: #a3adac;
+    --ink: #1d2720;
+    --muted: #4c5851;
+    --display: "Saira Semi Condensed", "Arial Narrow", sans-serif;
+    --body: "Source Sans 3", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--aluminum); color: var(--ink); font: 1.125rem/1.55 var(--body); }
+  a { color: inherit; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Introduction */
+  .intro { background: var(--primer); padding-bottom: 4rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; padding-block: 1.25rem; }
+  nav a { padding-block: .4rem; font-weight: 600; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .intro-grid { display: grid; grid-template-columns: 1fr 340px; gap: 4rem; align-items: center; padding-top: 2.5rem; }
+  h1 { font-size: clamp(3.75rem, 11vw, 7.5rem); font-weight: 700; line-height: .9; letter-spacing: -.02em; }
+  .lead { margin-top: 1.75rem; max-width: 34ch; font-size: 1.5rem; line-height: 1.4; }
+  .status { margin-top: 1.25rem; max-width: 46ch; }
+  .button { display: inline-block; margin-top: 1.75rem; padding: .75rem 1.4rem; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+  .button:hover { background: #35443a; }
+
+  /* Photo, framed like a riveted aluminum panel */
+  .photo {
+    --rivet: radial-gradient(circle at 42% 38%, #fff 0 1px, #8f9a99 2px 3.5px, transparent 4px);
+    margin: 0; padding: 26px;
+    background:
+      var(--rivet) 0 0 / 22px 22px round no-repeat,
+      var(--rivet) 0 100% / 22px 22px round no-repeat,
+      var(--rivet) 0 0 / 22px 22px no-repeat round,
+      var(--rivet) 100% 0 / 22px 22px no-repeat round,
+      #d3d9da;
+  }
+  .photo div { position: relative; aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; background: var(--ink); color: var(--primer); font: 700 6rem/1 var(--display); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Sections */
+  section { padding-top: 4.5rem; }
+  h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1.5rem; }
+  h3 { font-size: 1.6rem; font-weight: 600; }
+  .entry { display: grid; grid-template-columns: 340px 1fr; gap: .75rem 3rem; padding-block: 1.75rem; border-top: 2px solid var(--seam); }
+  .entry p { max-width: 62ch; }
+  .entry p + p { margin-top: .6rem; }
+  .meta { margin-top: .35rem; color: var(--muted); }
+  .skills { margin-top: 4.5rem; padding-block: 4rem; background: var(--panel); }
+  .skills dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; }
+  dt { font: 600 1.35rem/1.2 var(--display); margin-bottom: .5rem; }
+  .honors { padding-left: 1.2rem; }
+  .honors li + li { margin-top: .4rem; }
+  footer { margin-top: 5rem; padding-block: 3.5rem; background: var(--ink); color: #fff; }
+  footer p { max-width: 50ch; }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 1.25rem; font-weight: 600; }
+
+  @media (max-width: 800px) {
+    .intro-grid, .entry, .skills dl { grid-template-columns: 1fr; }
+    .intro-grid { gap: 2.5rem; padding-top: 1rem; }
+    .photo { max-width: 340px; }
+    .lead { font-size: 1.3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
-  <h1>Luke Kline</h1>
-  <p>Engineering student seeking an internship.</p>
+
+<header class="intro">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="intro-grid">
+      <div>
+        <h1>Luke Kline</h1>
+        <p class="lead">I study aerospace engineering at the University of Colorado Boulder, and I like building things that fly.</p>
+        <p class="status">So far that includes a hybrid rocket motor, a GPS-tracked cube satellite and an RV-12 airplane. I'm looking for an engineering internship.</p>
+        <a class="button" href="#projects">See my projects</a>
+      </div>
+      <!-- YOUR PHOTO: upload a picture named exactly photo.jpg next to this file.
+           Until then, your initials show here instead. -->
+      <figure class="photo">
+        <div><span aria-hidden="true">LK</span><img src="photo.jpg" alt="Portrait of Luke Kline" onerror="this.remove()"></div>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="projects" class="wrap">
+    <h2>Projects</h2>
+
+    <article class="entry">
+      <div><h3>Hybrid rocket motor</h3><p class="meta">CU in Space, 2026 to present</p></div>
+      <div><p>I work on the Hybrids team, running CEA and SimScale simulations for a rocket motor that burns HTPB fuel with nitrous oxide (N₂O).</p></div>
+    </article>
+
+    <article class="entry">
+      <div><h3>GPS-tracked cube satellite</h3><p class="meta">Gateway to Space, CU Boulder, 2026</p></div>
+      <div><p>I built a cube satellite that used the Iridium satellite network for two-way communication, so we could track its location as it moved through the upper atmosphere.</p></div>
+    </article>
+
+    <article class="entry">
+      <div><h3>RV-12 aircraft build</h3><p class="meta">St. Vrain Valley Schools, 2022 to 2024</p></div>
+      <div>
+        <p>I helped assemble the throttle, airframe and control rods of an RV-12 kit aircraft through a school-funded job program.</p>
+        <p>Along the way I learned to read engineering diagrams, rivet parts and follow the safety procedures that keep a vehicle reliable.</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div><h3>3D printing for protein research</h3><p class="meta">SMART Team, Longmont High School, 2022 to 2025</p></div>
+      <div><p>I was the team's lead 3D printing specialist and contributed to research presented at the American Society for Biochemistry and Molecular Biology (ASBMB) conference.</p></div>
+    </article>
+
+    <article class="entry">
+      <div><h3>Quantum programming with Qiskit</h3><p class="meta">Personal project, 2025</p></div>
+      <div><p>I taught myself the basics by writing a small four-qubit program and running it on IBM's free quantum computers.</p></div>
+    </article>
+  </section>
+
+  <section id="skills" class="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <dl>
+        <div><dt>Programming</dt><dd>Python, JavaScript, MATLAB, Arduino, VBA, IBM Qiskit</dd></div>
+        <div><dt>Analysis</dt><dd>CEA (Chemical Equilibrium with Applications), SimScale, EES (Engineering Equation Solver), Excel, Protein Data Bank</dd></div>
+        <div><dt>Design and fabrication</dt><dd>Onshape, PrusaSlicer, Bambu Lab 3D printers, lathe, drill press</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="background" class="wrap">
+    <h2>Background</h2>
+
+    <div class="entry">
+      <div><h3>University of Colorado Boulder</h3><p class="meta">Fall 2025 to present</p></div>
+      <div><p>Aerospace engineering, 3.74 GPA. Expected graduation May 2029.</p></div>
+    </div>
+
+    <div class="entry">
+      <div><h3>Longmont High School</h3><p class="meta">Graduated spring 2025</p></div>
+      <div><p>4.0 unweighted GPA, 4.6 weighted. Graduated in the top 5% of my class.</p></div>
+    </div>
+
+    <div class="entry">
+      <div><h3>National Honor Society</h3><p class="meta">Chapter secretary, 2023 to 2025</p></div>
+      <div><p>I was elected to serve two years as secretary. I created and gave monthly presentations to more than 80 people, and helped organize community service events.</p></div>
+    </div>
+
+    <div class="entry">
+      <div><h3>Concrete construction</h3><p class="meta">Summer 2026</p></div>
+      <div><p>I worked on replacing a damaged retaining wall with a new concrete wall.</p></div>
+    </div>
+
+    <div class="entry">
+      <div><h3>Honors</h3></div>
+      <ul class="honors">
+        <li>Engineering Honor Society, 2025 to present</li>
+        <li>AP Scholar with Distinction, 2025</li>
+        <li>First part clarinet, combined league and SVVSD district honor bands, 2024 to 2025</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>I'm looking for an engineering internship and would be glad to talk about any of these projects.</p>
+    <div class="links">
+      <!-- To add your email or LinkedIn, edit these lines and delete the arrows around them:
+      <a href="mailto:YOUR-EMAIL">YOUR-EMAIL</a>
+      <a href="https://www.linkedin.com/in/YOUR-NAME">LinkedIn</a>
+      -->
+      <a href="https://github.com/lukekline1">GitHub</a>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
